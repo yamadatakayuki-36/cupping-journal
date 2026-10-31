@@ -6,589 +6,320 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg: #1C1712;
-    --surface: #2A2119;
-    --surface-2: #241C15;
-    --line: #4A3C2C;
-    --amber: #C97C3D;
-    --amber-soft: #E3A15C;
-    --sage: #7A8B6F;
-    --sage-soft: #9BAE8C;
-    --text: #EDE3D3;
-    --text-muted: #9C8F7C;
-    --danger: #B5573F;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Noto Sans JP', sans-serif;
-    min-height: 100vh;
-    padding: 32px 16px 60px;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; }
-
-  header.top {
-    text-align: center;
-    margin-bottom: 28px;
-    position: relative;
-  }
-  header.top .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    color: var(--sage-soft);
-    text-transform: uppercase;
-  }
-  header.top h1 {
-    font-family: 'Shippori Mincho', serif;
-    font-weight: 700;
-    font-size: 30px;
-    margin: 6px 0 4px;
-    letter-spacing: 0.04em;
-  }
-  header.top p.tagline {
-    color: var(--text-muted);
-    font-size: 13px;
-    margin: 0;
-  }
-
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--line);
-  }
-  .tab-btn {
-    flex: 1;
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 12px 8px;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: color .2s, border-color .2s;
-  }
-  .tab-btn.active { color: var(--amber-soft); border-bottom-color: var(--amber); }
-
-  .view { display: none; }
-  .view.active { display: block; }
-
-  .ticket {
-    background: var(--surface);
-    border: 1px dashed var(--line);
-    border-radius: 4px;
-    padding: 24px 22px;
-    position: relative;
-  }
-  .ticket::before, .ticket::after {
-    content: "";
-    position: absolute;
-    width: 14px; height: 14px;
-    background: var(--bg);
-    border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-  .ticket::before { left: -8px; }
-  .ticket::after { right: -8px; }
-
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    color: var(--sage-soft);
-    margin: 22px 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-label:first-of-type { margin-top: 0; }
-  .section-label::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
-
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  .field-row.single { grid-template-columns: 1fr; }
-  label.f {
-    display: block;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-  input[type=text], input[type=date], select, textarea {
-    width: 100%;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    color: var(--text);
-    border-radius: 3px;
-    padding: 9px 10px;
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 14px;
-  }
-  textarea { resize: vertical; min-height: 64px; line-height: 1.6; }
-  input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--amber);
-  }
-
-  .conclusion-preview {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 16px;
-    color: var(--amber-soft);
-    background: var(--surface-2);
-    border-left: 3px solid var(--amber);
-    padding: 10px 14px;
-    margin-bottom: 4px;
-    min-height: 20px;
-  }
-
-  .rating-block { margin-bottom: 16px; }
-  .rating-block .rlabel {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    margin-bottom: 4px;
-  }
-  .rating-block .rlabel span.val {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--amber-soft);
-  }
-  input[type=range] {
-    width: 100%;
-    accent-color: var(--amber);
-  }
-
-  .radar-wrap { display: flex; justify-content: center; margin: 8px 0 6px; }
-
-  .fav-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 14px 0 20px;
-  }
-  .fav-row input { width: 16px; height: 16px; accent-color: var(--sage); }
-  .fav-row label { font-size: 13px; color: var(--text-muted); }
-
-  .actions { display: flex; gap: 10px; margin-top: 6px; }
-  button.primary {
-    flex: 1;
-    background: var(--amber);
-    color: #1C1712;
-    border: none;
-    border-radius: 3px;
-    padding: 12px;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    font-family: 'Noto Sans JP', sans-serif;
-    transition: background .2s;
-  }
-  button.primary:hover { background: var(--amber-soft); }
-  button.ghost {
-    background: none;
-    border: 1px solid var(--line);
-    color: var(--text-muted);
-    border-radius: 3px;
-    padding: 12px 16px;
-    cursor: pointer;
-    font-size: 13px;
-  }
-
-  .status-msg { font-size: 12px; color: var(--sage-soft); margin-top: 8px; min-height: 16px; }
-
-  /* log list */
-  .log-entry {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 16px 18px;
-    margin-bottom: 12px;
-  }
-  .log-entry .lhead {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-  }
-  .log-entry .lhead h3 {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 16px;
-    margin: 0;
-    color: var(--amber-soft);
-  }
-  .log-entry .lhead .date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-  .log-entry .meta {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin: 4px 0 10px;
-  }
-  .log-entry .notes {
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--text);
-    margin-bottom: 10px;
-    white-space: pre-wrap;
-  }
-  .axis-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-  .axis-bar { text-align: center; }
-  .axis-bar .name { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
-  .axis-bar .track { background: var(--surface-2); border-radius: 2px; height: 5px; overflow: hidden; }
-  .axis-bar .fill { height: 100%; background: var(--sage); }
-  .axis-bar .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--sage-soft); margin-top: 3px; }
-
-  .del-btn {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-size: 11px;
-    cursor: pointer;
-    text-decoration: underline;
-    padding: 0;
-  }
-  .del-btn:hover { color: var(--danger); }
-
-  .empty-state {
-    text-align: center;
-    padding: 50px 20px;
-    color: var(--text-muted);
-    font-size: 13px;
-  }
-  .empty-state .big { font-family: 'Shippori Mincho', serif; font-size: 18px; color: var(--text); margin-bottom: 8px; }
-
-  .sort-row { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-  .sort-row select { width: auto; font-size: 12px; padding: 6px 8px; }
+:root{
+  --bg:#f5f5f7;--surface:#fff;--surface-2:#f0f0f3;--line:#dcdce4;
+  --amber:#b86d2a;--amber-soft:#c97c3d;--sage:#5a7a50;--sage-soft:#6e9463;
+  --text:#1a1a2e;--text-muted:#6b6b80;--danger:#B5573F;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;min-height:100vh;padding:32px 16px 60px;}
+.wrap{max-width:720px;margin:0 auto;}
+header.top{text-align:center;margin-bottom:28px;}
+header.top .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--sage-soft);text-transform:uppercase;}
+header.top h1{font-family:'Shippori Mincho',serif;font-weight:700;font-size:30px;margin:6px 0 4px;letter-spacing:.04em;}
+header.top p.tagline{color:var(--text-muted);font-size:13px;margin:0;}
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--line);}
+.tab-btn{flex:1;background:none;border:none;color:var(--text-muted);font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:500;padding:12px 8px;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+.tab-btn.active{color:var(--amber-soft);border-bottom-color:var(--amber);}
+.view{display:none;}.view.active{display:block;}
+.ticket{background:var(--surface);border:1px dashed var(--line);border-radius:4px;padding:24px 22px;position:relative;}
+.ticket::before,.ticket::after{content:"";position:absolute;width:14px;height:14px;background:var(--bg);border-radius:50%;top:50%;transform:translateY(-50%);}
+.ticket::before{left:-8px;}.ticket::after{right:-8px;}
+.field-row{margin-bottom:14px;}
+.field-row label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px;letter-spacing:.05em;}
+.field-row input,.field-row select,.field-row textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-family:'Noto Sans JP',sans-serif;font-size:14px;color:var(--text);}
+.field-row textarea{height:80px;resize:vertical;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fav-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.fav-row input{width:18px;height:18px;accent-color:var(--amber);}
+.fav-row label{font-size:14px;color:var(--amber);font-weight:700;}
+.axis-section{margin:16px 0;}
+.axis-section h3{font-size:12px;color:var(--text-muted);letter-spacing:.1em;margin-bottom:12px;}
+.axis-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.axis-row .alabel{font-size:13px;min-width:90px;}
+.axis-row input[type=range]{flex:1;accent-color:var(--amber);}
+.axis-row .aval{font-size:13px;color:var(--amber);min-width:20px;text-align:right;font-weight:700;}
+.radar-wrap{display:flex;justify-content:center;margin:16px 0;}
+svg#radarSvg{width:180px;height:180px;}
+.conclusion{background:var(--surface-2);border-left:3px solid var(--amber);padding:10px 14px;font-size:13px;color:var(--text-muted);margin:12px 0;border-radius:0 4px 4px 0;}
+.btn-row{display:flex;gap:10px;margin-top:16px;}
+.btn{padding:10px 20px;border:none;border-radius:4px;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s;}
+.btn-primary{background:var(--amber);color:#fff;flex:1;}
+.btn-ghost{background:var(--surface-2);color:var(--text-muted);border:1px solid var(--line);}
+.btn:hover{opacity:.85;}
+.status-msg{font-size:13px;margin-top:8px;min-height:20px;}
+.sort-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.sort-row label{font-size:13px;color:var(--text-muted);}
+.sort-row select{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--text);}
+.log-entry{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 18px 14px;margin-bottom:14px;}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+.lhead h3{font-family:'Shippori Mincho',serif;font-size:17px;margin:0;color:var(--amber);}
+.lhead .date{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;}
+.meta{font-size:12px;color:var(--text-muted);margin-bottom:10px;}
+.axis-bars{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.axis-bar{display:flex;align-items:center;gap:8px;font-size:12px;}
+.axis-bar .name{min-width:80px;color:var(--text-muted);}
+.axis-bar .track{flex:1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;}
+.axis-bar .fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--amber-soft));border-radius:3px;}
+.axis-bar .num{min-width:30px;text-align:right;color:var(--amber);font-weight:700;}
+.notes{font-size:13px;color:var(--text-muted);line-height:1.7;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;}
+.del-btn{margin-top:10px;background:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:12px;color:var(--text-muted);cursor:pointer;}
+.del-btn:hover{border-color:var(--danger);color:var(--danger);}
+.empty-state{text-align:center;padding:48px 20px;color:var(--text-muted);font-size:14px;}
+.empty-state .big{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--text);}
 </style>
 </head>
 <body>
 <div class="wrap">
+<header class="top">
+  <div class="eyebrow">Cupping Journal</div>
+  <h1>カッピング評価ツール</h1>
+  <p class="tagline">記録するたびに、解像度が上がっていく。</p>
+</header>
 
-  <header class="top">
-    <div class="eyebrow">Cupping Record</div>
-    <h1>カッピング評価ツール</h1>
-    <p class="tagline">記録するたびに、解像度が上がっていく</p>
-  </header>
+<div class="tabs">
+  <button class="tab-btn" data-view="form">新規記録</button>
+  <button class="tab-btn active" data-view="list">記録一覧</button>
+</div>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-view="new">新規記録</button>
-    <button class="tab-btn" data-view="list">記録一覧</button>
-  </div>
-
-  <!-- NEW ENTRY VIEW -->
-  <div class="view active" id="view-new">
-    <div class="ticket">
-
-      <div class="conclusion-preview" id="conclusionPreview">豆の名前を入力すると、ここに一行結論が表示されます</div>
-
-      <div class="section-label">事実</div>
-      <div class="field-row">
-        <div><label class="f">豆の名前</label><input type="text" id="beanName" placeholder="例）Guatemala Geisha Vista Farm"></div>
-        <div><label class="f">産地</label><input type="text" id="origin" placeholder="例）グアテマラ"></div>
+<div id="view-form" class="view">
+  <div class="ticket">
+    <div class="grid2">
+      <div class="field-row"><label>豆の名前</label><input id="beanName" type="text" placeholder="例：エチオピア・イルガチェフェ"></div>
+      <div class="field-row"><label>産地</label><input id="origin" type="text" placeholder="例：エチオピア"></div>
+      <div class="field-row"><label>焙煎所</label><input id="roaster" type="text" placeholder="例：さくらコーヒー"></div>
+      <div class="field-row"><label>日付</label><input id="cupDate" type="date"></div>
+      <div class="field-row"><label>焙煎度</label>
+        <select id="roastLevel"><option value="">選択</option><option>浅煎り</option><option>中浅煎り</option><option>中煎り</option><option>中深煎り</option><option>深煎り</option></select>
       </div>
-      <div class="field-row">
-        <div><label class="f">購入先・焙煎所</label><input type="text" id="roaster" placeholder="例）Tokiwa Coffee Roastery"></div>
-        <div><label class="f">記録日</label><input type="date" id="cupDate"></div>
-      </div>
-      <div class="field-row">
-        <div><label class="f">焙煎度</label>
-          <select id="roastLevel">
-            <option value="">選択してください</option>
-            <option>浅煎り</option>
-            <option>中浅煎り</option>
-            <option>中煎り</option>
-            <option>中深煎り</option>
-            <option>深煎り</option>
-          </select>
-        </div>
-        <div><label class="f">抽出・カッピング方法</label><input type="text" id="method" placeholder="例）カッピングボウル／ペーパードリップ"></div>
-      </div>
-
-      <div class="section-label">解釈</div>
-      <div class="field-row single">
-        <div>
-          <label class="f">香り・酸味・甘みの言語化メモ（自由記述）</label>
-          <textarea id="notes" placeholder="例）レモン・マスカットのような香り。酸味先行で、時間経過とともに厚みが出てくる。ハーバルな余韻。"></textarea>
-        </div>
-      </div>
-
-      <div class="section-label">評価</div>
-
-      <div class="rating-block">
-        <div class="rlabel"><span>酸味</span><span class="val" id="v-acidity">3</span></div>
-        <input type="range" min="1" max="5" value="3" id="r-acidity">
-      </div>
-      <div class="rating-block">
-        <div class="rlabel"><span>甘み</span><span class="val" id="v-sweetness">3</span></div>
-        <input type="range" min="1" max="5" value="3" id="r-sweetness">
-      </div>
-      <div class="rating-block">
-        <div class="rlabel"><span>アロマの持続性</span><span class="val" id="v-aroma">3</span></div>
-        <input type="range" min="1" max="5" value="3" id="r-aroma">
-      </div>
-      <div class="rating-block">
-        <div class="rlabel"><span>複雑さ</span><span class="val" id="v-complexity">3</span></div>
-        <input type="range" min="1" max="5" value="3" id="r-complexity">
-      </div>
-
-      <div class="radar-wrap">
-        <svg id="radarSvg" width="220" height="200" viewBox="0 0 220 200"></svg>
-      </div>
-
-      <div class="fav-row">
-        <input type="checkbox" id="isFav">
-        <label for="isFav">◎ お気に入りタイプ（また飲みたい）</label>
-      </div>
-
-      <div class="actions">
-        <button class="primary" id="saveBtn">記録を保存する</button>
-        <button class="ghost" id="clearBtn">クリア</button>
-      </div>
-      <div class="status-msg" id="statusMsg"></div>
+      <div class="field-row"><label>抽出条件</label><input id="method" type="text" placeholder="例：85℃・中挽き・350ml"></div>
     </div>
-  </div>
+    <div class="field-row"><label>テイスティングノート</label><textarea id="notes" placeholder="香り、味わい、後味など自由に記録"></textarea></div>
+    <div class="fav-row"><input id="isFav" type="checkbox"><label for="isFav">◎ 好みのタイプ</label></div>
 
-  <!-- LIST VIEW -->
-  <div class="view" id="view-list">
-    <div class="sort-row">
-      <select id="sortOrder">
-        <option value="new">新しい順</option>
-        <option value="old">古い順</option>
-        <option value="fav">お気に入りのみ</option>
-      </select>
+    <div class="axis-section">
+      <h3>評価軸（1〜5）</h3>
+      <div class="axis-row"><span class="alabel">🍋 酸味</span><input id="r-acidity" type="range" min="1" max="5" value="3"><span id="v-acidity" class="aval">3</span></div>
+      <div class="axis-row"><span class="alabel">🍯 甘み</span><input id="r-sweetness" type="range" min="1" max="5" value="3"><span id="v-sweetness" class="aval">3</span></div>
+      <div class="axis-row"><span class="alabel">🌬 アロマ持続</span><input id="r-aroma" type="range" min="1" max="5" value="3"><span id="v-aroma" class="aval">3</span></div>
+      <div class="axis-row"><span class="alabel">✨ 複雑さ</span><input id="r-complexity" type="range" min="1" max="5" value="3"><span id="v-complexity" class="aval">3</span></div>
     </div>
-    <div id="logList"></div>
-  </div>
 
+    <div class="radar-wrap"><svg id="radarSvg" viewBox="0 0 180 180"></svg></div>
+    <div class="conclusion" id="conclusionPreview">豆の名前を入力すると、ここに一行結論が表示されます</div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="clearBtn">クリア</button>
+      <button class="btn btn-primary" id="saveBtn">記録を保存する</button>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+</div>
+
+<div id="view-list" class="view active">
+  <div class="sort-row">
+    <label>並び順：</label>
+    <select id="sortOrder"><option value="new">新しい順</option><option value="old">古い順</option><option value="fav">お気に入りのみ</option></select>
+  </div>
+  <div id="logList"><div class="empty-state">読み込み中...</div></div>
+</div>
 </div>
 
 <script>
+const STORAGE_KEY = 'cupping_records_v1';
 const axes = [
-  { key: 'acidity', label: '酸味' },
-  { key: 'sweetness', label: '甘み' },
-  { key: 'aroma', label: 'アロマ持続' },
-  { key: 'complexity', label: '複雑さ' }
+  {key:'acidity',label:'酸味'},
+  {key:'sweetness',label:'甘み'},
+  {key:'aroma',label:'アロマ持続'},
+  {key:'complexity',label:'複雑さ'}
 ];
 
-function getRatings() {
-  return {
-    acidity: Number(document.getElementById('r-acidity').value),
-    sweetness: Number(document.getElementById('r-sweetness').value),
-    aroma: Number(document.getElementById('r-aroma').value),
-    complexity: Number(document.getElementById('r-complexity').value)
-  };
+// --- localStorage wrapper ---
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e) { return []; }
 }
 
-function drawRadar(svgEl, ratings) {
-  const cx = 110, cy = 100, R = 78;
-  const n = axes.length;
-  const angleFor = i => (Math.PI * 2 * i / n) - Math.PI / 2;
+function saveRecords(records) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
 
-  let svg = `<g>`;
-  // grid rings
-  for (let ring = 1; ring <= 5; ring++) {
-    const r = R * ring / 5;
-    let pts = [];
-    for (let i = 0; i < n; i++) {
-      const a = angleFor(i);
-      pts.push(`${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`);
-    }
-    svg += `<polygon points="${pts.join(' ')}" fill="none" stroke="#4A3C2C" stroke-width="1" opacity="${ring===5?0.8:0.35}"/>`;
+// --- Seed data ---
+const SEED = [
+  {id:'cupping_001',beanName:'サントスピーベリー',origin:'ブラジル',roaster:'大和屋',cupDate:'2025-07-21',roastLevel:'',method:'',notes:'香り：フルーティー（柑橘系）さわやかな香り。味：あっさり・フルーティー（柑橘系）甘み。後味さわやか・クリア。',isFav:false,ratings:{acidity:2,sweetness:3,aroma:3,complexity:2},savedAt:1000},
+  {id:'cupping_002',beanName:'コロンビア・チロソ',origin:'コロンビア',roaster:'大和屋',cupDate:'2025-11-18',roastLevel:'',method:'',notes:'味：レモン・マスカット。香り：酸味ファースト・ハーブ・ゲイシャに近い印象。口あたり：時間経過とともに酸味の強さが引き立ってくる。',isFav:false,ratings:{acidity:4,sweetness:2,aroma:3,complexity:3},savedAt:2000},
+  {id:'cupping_003',beanName:'グアテマラ・ゲイシャ ビスタ農園',origin:'グアテマラ',roaster:'',cupDate:'2025-11-24',roastLevel:'',method:'',notes:'さわやか・森林を思わせる・ナッツの風味。味：酸味・最後はしぶみ・マイルド。柑橘系（レモンに近い）。とにかく飲みやすい。',isFav:true,ratings:{acidity:3,sweetness:3,aroma:4,complexity:4},savedAt:3000},
+  {id:'cupping_004',beanName:'ニカラグア・リーモンシージョ農園',origin:'ニカラグア',roaster:'ときわコーヒー',cupDate:'2025-11-25',roastLevel:'',method:'',notes:'小粒ピーベリー。さわやかな香り。口あたりまろやか。',isFav:false,ratings:{acidity:3,sweetness:2,aroma:3,complexity:2},savedAt:4000},
+  {id:'cupping_005',beanName:'ともかブレンド',origin:'',roaster:'ときわコーヒー',cupDate:'2025-12-27',roastLevel:'',method:'',notes:'さわやか・酸味。香りナッツのよう。あとから甘み。',isFav:true,ratings:{acidity:3,sweetness:3,aroma:3,complexity:3},savedAt:5000},
+  {id:'cupping_006',beanName:'ベリー果実ブレンド',origin:'',roaster:'ときわコーヒー',cupDate:'2026-01-04',roastLevel:'',method:'',notes:'チョコレート・果実・ベリーの香り。さわやか。口あたりマイルド。後味さわやか。',isFav:false,ratings:{acidity:2,sweetness:3,aroma:4,complexity:3},savedAt:6000},
+  {id:'cupping_007',beanName:'エチオピア・イルガチェフェ',origin:'エチオピア',roaster:'さくらコーヒー',cupDate:'2026-04-24',roastLevel:'浅煎り',method:'85℃・中挽き・350ml',notes:'チョコレート系の香り（浅煎りで異例）。甘みが強く前面に出る。冷めるとコク・苦みが増し、別の顔を見せる。85℃の方がチョコレート香りが際立つ（90℃では消えた）。複雑な層がある。',isFav:true,ratings:{acidity:3,sweetness:4,aroma:4,complexity:4},savedAt:7000},
+  {id:'cupping_008',beanName:'Colombia Milan (NG)',origin:'コロンビア・リサラルダ',roaster:'GLITCH COFFEE & ROASTERS',cupDate:'2026-08-01',roastLevel:'浅煎り',method:'Culturing処理・品種Caturra/Castillo・標高1500-1600m',notes:'カード記載：ライチ・オレンジ・パッションフルーツ・ジューシー・スムース。感想：ワインチェリー感、香りが好み。冷めた後は苦味が感じられた。世界レベルの焙煎士と話せた記念の一杯。',isFav:true,ratings:{acidity:3,sweetness:4,aroma:5,complexity:4},savedAt:8000},
+  {id:'cupping_009',beanName:'Colombia Milan (Logan)',origin:'コロンビア・リサラルダ',roaster:'GLITCH COFFEE & ROASTERS',cupDate:'2026-08-01',roastLevel:'浅煎り',method:'Culturing処理・品種Caturra/Castillo・標高1500-1600m',notes:'カード記載：ハイビスカスティー・クランベリー・メロン・トロピカル・スイート。感想：ローズ感・ライチ。あっさりな味わい。口の中に広がり余韻が残る。鼻の奥に抜ける感じが心地よい。',isFav:false,ratings:{acidity:3,sweetness:4,aroma:5,complexity:4},savedAt:9000},
+  {id:'cupping_010',beanName:'El Diviso (Ombligon)',origin:'コロンビア・ウイラ',roaster:'GLITCH COFFEE & ROASTERS',cupDate:'2026-08-01',roastLevel:'浅煎り',method:'Anaerobic Natural・品種Ombligon・標高1600-1800m',notes:'カード記載：クランベリー・熟したプラム・アメリカンチェリー・スムース・ロングフィニッシュ。感想：最初にマンゴーの香りが強く引く。全体的に重みがある。苦味も重なり複雑な味わい。冷めた後もマンゴーのアロマが持続。',isFav:false,ratings:{acidity:2,sweetness:3,aroma:5,complexity:5},savedAt:10000},
+  {id:'cupping_011',beanName:'Colombia Popayan Santuario',origin:'コロンビア・ポパヤン・サントゥアリオ',roaster:'GLITCH COFFEE & ROASTERS',cupDate:'2026-08-06',roastLevel:'浅煎り',method:'85℃・350ml',notes:'カード記載：レモン・ドライイチジク・ヘーゼルナッツ・ティーライク・ブライト。感想：レモンの香りが前面。日本茶の香りが後からほのかに香る。とにかくレモンの酸味が強い。アロマ感はスッと消えて、日本茶の香りが後を追ってくる。',isFav:true,ratings:{acidity:5,sweetness:2,aroma:3,complexity:3},savedAt:11000},
+  {id:'cupping_012',beanName:'コスタリカ・ハニー',origin:'コスタリカ',roaster:'さくらコーヒー',cupDate:'2026-09-12',roastLevel:'',method:'',notes:'酸味が後からほのかに来る。まろやか・ソフト・やさしい。個性を主張しないハライスト感がいい。2日目は酸味ファースト。冷めてくると酸味が増す。苦味のバランスがいい。飲み方によって変わるかもしれない。',isFav:false,ratings:{acidity:2,sweetness:2,aroma:2,complexity:2},savedAt:12000},
+  {id:'cupping_013',beanName:'グアテマラ・サンタイザベル',origin:'グアテマラ',roaster:'さくらコーヒー',cupDate:'2026-09-12',roastLevel:'',method:'',notes:'フレーバー：レモンに近い酸味感。口あたりは酸味があり、あとからチョコレートのようなまろやかさがある。冷めたときに酸味（レモン）の主張が増す。苦味はある。',isFav:false,ratings:{acidity:1,sweetness:3,aroma:3,complexity:2},savedAt:13000},
+  {id:'cupping_015',beanName:'コスタリカ ハシエンダ アルサシア',origin:'コスタリカ',roaster:'スターバックスコーヒー',cupDate:'2026-10-11',roastLevel:'',method:'コーヒープレス',notes:'アロマ：爽やかさが鼻に抜ける。フレーバー：オレンジのような柑橘感。甘みに包まれた森林のような爽やかさ。酸味控えめ。これといった強い個性はないが上品。カード記載：Candied Citrus & Milk Chocolate。山田評価と一致（キャンディドシトラス＝砂糖漬け柑橘＝オレンジの甘い爽やかさ）。スタバ自社農園アルサシア農園の豆。【微粉追記】酸味感が増す。レモンのような鋭さに変化。苦味も少し加わる。スマトラの微粉（甘い）と対照的——柑橘系の有機酸が微粉に凝縮される結果。',isFav:false,ratings:{acidity:2,sweetness:3,aroma:3,complexity:2},savedAt:15000},
+  {id:'cupping_014',beanName:'スマトラ マサ デ パン',origin:'インドネシア・スマトラ',roaster:'スターバックスコーヒー',cupDate:'2026-09-13',roastLevel:'浅煎り',method:'コーヒープレス（紙フィルターなし）',notes:'アロマ：ラズベリー・香ばしさ。フレーバー：ベリー系の酸。アフター：爽やかな甘みが後から追いかけてくる。油分少なめ・軽い。カップに濁りあり（コーヒープレス特有の微粉）。微粉を飲んでも苦味なし、むしろ甘い・軽い。浅煎り豆の微粉は糖質が残っており甘みを底上げしている可能性。紙フィルターでは取り除かれてしまう甘みを発見。',isFav:true,ratings:{acidity:3,sweetness:4,aroma:4,complexity:4},savedAt:14000},
+  {id:'cupping_016',beanName:'ガヨマウンテン',origin:'インドネシア・スマトラ（アチェ州ガヨ高原）',roaster:'さくら珈琲店',cupDate:'2026-10-31',roastLevel:'浅中強',method:'',notes:'アロマ：かすかにマンゴーの香り。フレーバー：最初に重厚なコクが先につく。ボディ感は重い。あとから甘酸っぱさが追いかけてくる。スマトラ系共通の特徴（甘みが後追い）。ノーベル賞授賞式晩餐会で提供されるフェアトレード・有機認証豆。',isFav:false,ratings:{acidity:2,sweetness:3,aroma:3,complexity:4},savedAt:16000}
+];
+
+function initSeed() {
+  const existing = loadRecords();
+  if (existing.length === 0) {
+    saveRecords(SEED);
+    return SEED;
   }
-  // axis lines + labels
-  axes.forEach((ax, i) => {
-    const a = angleFor(i);
-    const x2 = cx + R * Math.cos(a), y2 = cy + R * Math.sin(a);
-    svg += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#4A3C2C" stroke-width="1"/>`;
-    const lx = cx + (R + 18) * Math.cos(a), ly = cy + (R + 18) * Math.sin(a);
-    svg += `<text x="${lx}" y="${ly}" fill="#9C8F7C" font-size="10" font-family="Noto Sans JP, sans-serif" text-anchor="middle" dominant-baseline="middle">${ax.label}</text>`;
+  // 既存にないSEEDだけ追加
+  const ids = new Set(existing.map(r => r.id));
+  const toAdd = SEED.filter(r => !ids.has(r.id));
+  if (toAdd.length > 0) {
+    saveRecords([...existing, ...toAdd]);
+    return [...existing, ...toAdd];
+  }
+  return existing;
+}
+
+// --- Radar chart ---
+function drawRadar(svgEl, ratings) {
+  const cx=90,cy=90,r=65;
+  const keys=['acidity','sweetness','aroma','complexity'];
+  const angles=keys.map((_,i)=>i*(2*Math.PI/keys.length)-Math.PI/2);
+  let svg=`<polygon points="${angles.map(a=>`${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`).join(' ')}" fill="none" stroke="#dcdce4" stroke-width="1"/>`;
+  [1,2,3,4,5].forEach(step=>{
+    const sr=r*step/5;
+    svg+=`<polygon points="${angles.map(a=>`${cx+sr*Math.cos(a)},${cy+sr*Math.sin(a)}`).join(' ')}" fill="none" stroke="#dcdce4" stroke-width="0.5" opacity="0.5"/>`;
   });
-  // data polygon
-  let dataPts = [];
-  axes.forEach((ax, i) => {
-    const a = angleFor(i);
-    const val = ratings[ax.key] / 5;
-    dataPts.push(`${cx + R * val * Math.cos(a)},${cy + R * val * Math.sin(a)}`);
-  });
-  svg += `<polygon points="${dataPts.join(' ')}" fill="#C97C3D" fill-opacity="0.35" stroke="#E3A15C" stroke-width="2"/>`;
-  axes.forEach((ax, i) => {
-    const a = angleFor(i);
-    const val = ratings[ax.key] / 5;
-    const px = cx + R * val * Math.cos(a), py = cy + R * val * Math.sin(a);
-    svg += `<circle cx="${px}" cy="${py}" r="3" fill="#E3A15C"/>`;
-  });
-  svg += `</g>`;
-  svgEl.innerHTML = svg;
+  angles.forEach(a=>{ svg+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="#dcdce4" stroke-width="0.5"/>`; });
+  const pts=keys.map((k,i)=>{const v=(ratings[k]||1);return `${cx+(r*v/5)*Math.cos(angles[i])},${cy+(r*v/5)*Math.sin(angles[i])}`}).join(' ');
+  svg+=`<polygon points="${pts}" fill="rgba(185,109,42,0.2)" stroke="#c97c3d" stroke-width="2"/>`;
+  keys.forEach((k,i)=>{const v=ratings[k]||1;const px=cx+(r*v/5)*Math.cos(angles[i]);const py=cy+(r*v/5)*Math.sin(angles[i]);svg+=`<circle cx="${px}" cy="${py}" r="3" fill="#c97c3d"/>`;});
+  svgEl.innerHTML=svg;
+}
+
+function getRatings() {
+  return {acidity:+document.getElementById('r-acidity').value,sweetness:+document.getElementById('r-sweetness').value,aroma:+document.getElementById('r-aroma').value,complexity:+document.getElementById('r-complexity').value};
 }
 
 function updateConclusionPreview() {
-  const bean = document.getElementById('beanName').value.trim();
-  const fav = document.getElementById('isFav').checked;
-  const el = document.getElementById('conclusionPreview');
-  if (!bean) {
-    el.textContent = '豆の名前を入力すると、ここに一行結論が表示されます';
-    return;
-  }
-  el.textContent = (fav ? '◎ 好みタイプ／' : '') + bean;
+  const bean=document.getElementById('beanName').value.trim();
+  const fav=document.getElementById('isFav').checked;
+  const el=document.getElementById('conclusionPreview');
+  if(!bean){el.textContent='豆の名前を入力すると、ここに一行結論が表示されます';return;}
+  el.textContent=(fav?'◎ 好みタイプ／':'')+bean;
 }
 
-['r-acidity','r-sweetness','r-aroma','r-complexity'].forEach(id => {
-  document.getElementById(id).addEventListener('input', e => {
-    const key = id.replace('r-', '');
-    document.getElementById('v-' + key).textContent = e.target.value;
-    drawRadar(document.getElementById('radarSvg'), getRatings());
+['r-acidity','r-sweetness','r-aroma','r-complexity'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',e=>{
+    const key=id.replace('r-','');
+    document.getElementById('v-'+key).textContent=e.target.value;
+    drawRadar(document.getElementById('radarSvg'),getRatings());
   });
 });
-document.getElementById('beanName').addEventListener('input', updateConclusionPreview);
-document.getElementById('isFav').addEventListener('change', updateConclusionPreview);
+document.getElementById('beanName').addEventListener('input',updateConclusionPreview);
+document.getElementById('isFav').addEventListener('change',updateConclusionPreview);
+drawRadar(document.getElementById('radarSvg'),getRatings());
 
-drawRadar(document.getElementById('radarSvg'), getRatings());
-
-// tabs
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+// --- Tabs ---
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('view-' + btn.dataset.view).classList.add('active');
-    if (btn.dataset.view === 'list') renderList();
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    if(btn.dataset.view==='list') renderList();
   });
 });
 
+// --- Reset form ---
 function resetForm() {
-  document.getElementById('beanName').value = '';
-  document.getElementById('origin').value = '';
-  document.getElementById('roaster').value = '';
-  document.getElementById('cupDate').value = '';
-  document.getElementById('roastLevel').value = '';
-  document.getElementById('method').value = '';
-  document.getElementById('notes').value = '';
-  document.getElementById('isFav').checked = false;
-  ['acidity','sweetness','aroma','complexity'].forEach(k => {
-    document.getElementById('r-' + k).value = 3;
-    document.getElementById('v-' + k).textContent = 3;
+  ['beanName','origin','roaster','method'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cupDate').valueAsDate=new Date();
+  document.getElementById('roastLevel').value='';
+  document.getElementById('notes').value='';
+  document.getElementById('isFav').checked=false;
+  ['acidity','sweetness','aroma','complexity'].forEach(k=>{
+    document.getElementById('r-'+k).value=3;
+    document.getElementById('v-'+k).textContent=3;
   });
   updateConclusionPreview();
-  drawRadar(document.getElementById('radarSvg'), getRatings());
+  drawRadar(document.getElementById('radarSvg'),getRatings());
 }
-document.getElementById('clearBtn').addEventListener('click', resetForm);
 
-document.getElementById('saveBtn').addEventListener('click', async () => {
-  const bean = document.getElementById('beanName').value.trim();
-  const statusEl = document.getElementById('statusMsg');
-  if (!bean) {
-    statusEl.textContent = '豆の名前を入力してください。';
-    statusEl.style.color = '#B5573F';
-    return;
-  }
-  const entry = {
-    id: 'cupping_' + Date.now(),
-    beanName: bean,
-    origin: document.getElementById('origin').value.trim(),
-    roaster: document.getElementById('roaster').value.trim(),
-    cupDate: document.getElementById('cupDate').value,
-    roastLevel: document.getElementById('roastLevel').value,
-    method: document.getElementById('method').value.trim(),
-    notes: document.getElementById('notes').value.trim(),
-    isFav: document.getElementById('isFav').checked,
-    ratings: getRatings(),
-    savedAt: Date.now()
+// --- Save ---
+document.getElementById('saveBtn').addEventListener('click',()=>{
+  const bean=document.getElementById('beanName').value.trim();
+  const statusEl=document.getElementById('statusMsg');
+  if(!bean){statusEl.textContent='豆の名前を入力してください。';statusEl.style.color='#B5573F';return;}
+  const entry={
+    id:'cupping_'+Date.now(),
+    beanName:bean,
+    origin:document.getElementById('origin').value.trim(),
+    roaster:document.getElementById('roaster').value.trim(),
+    cupDate:document.getElementById('cupDate').value,
+    roastLevel:document.getElementById('roastLevel').value,
+    method:document.getElementById('method').value.trim(),
+    notes:document.getElementById('notes').value.trim(),
+    isFav:document.getElementById('isFav').checked,
+    ratings:getRatings(),
+    savedAt:Date.now()
   };
-  try {
-    const res = await window.storage.set(entry.id, JSON.stringify(entry), false);
-    if (!res) throw new Error('no result');
-    statusEl.style.color = '#9BAE8C';
-    statusEl.textContent = '保存しました。「記録一覧」タブで確認できます。';
-    resetForm();
-  } catch (e) {
-    statusEl.style.color = '#B5573F';
-    statusEl.textContent = '保存に失敗しました。もう一度お試しください。';
-    console.error(e);
-  }
+  const records=loadRecords();
+  records.push(entry);
+  saveRecords(records);
+  statusEl.style.color='#5a7a50';
+  statusEl.textContent='保存しました。「記録一覧」タブで確認できます。';
+  resetForm();
 });
 
-async function loadAllEntries() {
-  try {
-    const listRes = await window.storage.list('cupping_', false);
-    if (!listRes || !listRes.keys || listRes.keys.length === 0) return [];
-    const entries = [];
-    for (const key of listRes.keys) {
-      try {
-        const r = await window.storage.get(key, false);
-        if (r && r.value) entries.push(JSON.parse(r.value));
-      } catch (e) { /* skip missing */ }
-    }
-    return entries;
-  } catch (e) {
-    console.error(e);
-    return [];
-  }
-}
+document.getElementById('clearBtn').addEventListener('click',resetForm);
+document.getElementById('sortOrder').addEventListener('change',renderList);
+document.getElementById('cupDate').valueAsDate=new Date();
 
-async function renderList() {
-  const container = document.getElementById('logList');
-  container.innerHTML = '<div class="empty-state">読み込み中...</div>';
-  let entries = await loadAllEntries();
+// --- Render list ---
+function escapeHtml(s){return(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-  const sortVal = document.getElementById('sortOrder').value;
-  if (sortVal === 'new') entries.sort((a,b) => b.savedAt - a.savedAt);
-  else if (sortVal === 'old') entries.sort((a,b) => a.savedAt - b.savedAt);
-  else if (sortVal === 'fav') entries = entries.filter(e => e.isFav).sort((a,b) => b.savedAt - a.savedAt);
-
-  if (entries.length === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="big">まだ記録がありません</div>「新規記録」タブから、最初のカッピングを記録してみましょう。</div>';
+function renderList() {
+  const container=document.getElementById('logList');
+  container.innerHTML='<div class="empty-state">読み込み中...</div>';
+  let entries=loadRecords();
+  const sortVal=document.getElementById('sortOrder').value;
+  if(sortVal==='new') entries.sort((a,b)=>b.savedAt-a.savedAt);
+  else if(sortVal==='old') entries.sort((a,b)=>a.savedAt-b.savedAt);
+  else if(sortVal==='fav') entries=entries.filter(e=>e.isFav).sort((a,b)=>b.savedAt-a.savedAt);
+  if(entries.length===0){
+    container.innerHTML='<div class="empty-state"><div class="big">まだ記録がありません</div>「新規記録」タブから、最初のカッピングを記録してみましょう。</div>';
     return;
   }
-
-  container.innerHTML = entries.map(e => {
-    const metaParts = [e.origin, e.roaster, e.roastLevel, e.cupDate].filter(Boolean);
-    const axisBars = axes.map(ax => {
-      const val = e.ratings ? (e.ratings[ax.key] || 0) : 0;
-      return `<div class="axis-bar">
-        <div class="name">${ax.label}</div>
-        <div class="track"><div class="fill" style="width:${val*20}%"></div></div>
-        <div class="num">${val}/5</div>
-      </div>`;
+  container.innerHTML=entries.map(e=>{
+    const metaParts=[e.origin,e.roaster,e.roastLevel,e.cupDate].filter(Boolean);
+    const axisBars=axes.map(ax=>{
+      const val=e.ratings?(e.ratings[ax.key]||0):0;
+      return `<div class="axis-bar"><div class="name">${ax.label}</div><div class="track"><div class="fill" style="width:${val*20}%"></div></div><div class="num">${val}/5</div></div>`;
     }).join('');
     return `<div class="log-entry" data-id="${e.id}">
-      <div class="lhead">
-        <h3>${e.isFav ? '◎ ' : ''}${escapeHtml(e.beanName)}</h3>
-        <span class="date">${e.cupDate || ''}</span>
-      </div>
+      <div class="lhead"><h3>${e.isFav?'◎ ':''}${escapeHtml(e.beanName)}</h3><span class="date">${e.cupDate||''}</span></div>
       <div class="meta">${metaParts.map(escapeHtml).join(' ／ ')}</div>
       <div class="axis-bars">${axisBars}</div>
-      ${e.notes ? `<div class="notes">${escapeHtml(e.notes)}</div>` : ''}
+      ${e.notes?`<div class="notes">${escapeHtml(e.notes)}</div>`:''}
       <button class="del-btn" data-del="${e.id}">この記録を削除</button>
     </div>`;
   }).join('');
-
-  container.querySelectorAll('[data-del]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      if (!confirm('この記録を削除しますか？')) return;
-      await window.storage.delete(btn.dataset.del, false);
+  container.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(!confirm('この記録を削除しますか？')) return;
+      const records=loadRecords().filter(r=>r.id!==btn.dataset.del);
+      saveRecords(records);
       renderList();
     });
   });
 }
 
-function escapeHtml(s) {
-  return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-document.getElementById('sortOrder').addEventListener('change', renderList);
-document.getElementById('cupDate').valueAsDate = new Date();
+// --- Init ---
+initSeed();
+renderList();
 </script>
 </body>
 </html>
